@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Project - Bus Ticket Booking</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
+    nav { background: #333; color: white; padding: 15px; text-align: center; }
+    nav a { color: white; margin: 0 20px; text-decoration: none; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    .container { padding: 20px; max-width: 800px; margin: auto; background: white; border-radius: 10px; }
+    footer { text-align: center; padding: 10px; background: #333; color: white; margin-top: 20px; }
+    input, select, button, textarea { width: 100%; padding: 10px; margin: 10px 0; }
+    h2 { color: #333; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#contact">Contact</a>
+    <a href="#help">Help</a>
+  </nav>
+
+  <div class="container" id="home">
+    <h2>Bus Ticket Booking</h2>
+    <form id="bookingForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <select id="destination" required>
+        <option value="">Select Destination</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Goa">Goa</option>
+        <option value="Delhi">Delhi</option>
+      </select>
+      <input type="date" id="date" required>
+      <input type="number" id="tickets" placeholder="Number of Tickets" required>
+      <button type="submit">Book Ticket</button>
+    </form>
+    <div id="response"></div>
+  </div>
+
+  <div class="container" id="contact">
+    <h2>Contact Us</h2>
+    <p>For any queries, contact us using the form below:</p>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+
+  <div class="container" id="help">
+    <h2>Help & FAQ</h2>
+    <p><strong>How do I book a ticket?</strong><br> Fill out the form on the Home page and click 'Book Ticket'.</p>
+    <p><strong>Can I book multiple tickets?</strong><br> Yes, you can select the number of tickets in the form.</p>
+    <p><strong>Who do I contact for issues?</strong><br> Use the contact form or email us at suraj@booking.com</p>
+  </div>
+
+  <footer>
+    <p>&copy; Suraj Bus Booking Website | Suraj travell</p>
+    <p>&copy; Contact no :-9405599736 </p>
+  </footer>
+
+  <script>
+    document.getElementById("bookingForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value;
+      const destination = document.getElementById("destination").value;
+      const date = document.getElementById("date").value;
+      const tickets = document.getElementById("tickets").value;
+
+      const response = `
+        <h3>Booking Confirmed!</h3>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Destination:</strong> ${destination}</p>
+        <p><strong>Date:</strong> ${date}</p>
+        <p><strong>Tickets:</strong> ${tickets}</p>
+      `;
+
+      document.getElementById("response").innerHTML = response;
+      document.getElementById("bookingForm").reset();
+    });
+  </script>
+</body>
+</html>
